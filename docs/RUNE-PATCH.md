@@ -3,7 +3,7 @@
 dusk pins upstream Rune at a commit on `dev`, not a fork:
 
 - Upstream: [anomalyco/rune](https://github.com/anomalyco/rune)
-- Commit: `1ba38527` (`dev`, 23 November 2026)
+- Commit: `f93467ec` (`dev`, 30 November 2026)
 
 The two Wayland layer-surface bugs dusk used to carry are fixed upstream:
 
@@ -16,7 +16,7 @@ The fork (`rodneyosodo/rune`) and its tags `dusk-781e2b6-focus-keymap` and
 `Cargo.toml` pins the upstream commit:
 
 ```toml
-rune = { git = "https://github.com/anomalyco/rune", rev = "1ba38527f375b5444141dec55af1b387b56316d6", ... }
+rune = { git = "https://github.com/anomalyco/rune", rev = "f93467ec2b85322bff24caf0b2c71321538c8eca", ... }
 ```
 
 ## Vendor patches
@@ -26,9 +26,8 @@ not apply to the app that depends on it, so dusk repeats the ones it needs:
 
 - `parley_engine`: the text stack asks for its `line-dictionaries` feature.
 - `winit` and `sctk-adwaita`: the Wayland layer host calls winit's content-corner-radius extension.
-- `accesskit_windows` and `accesskit_macos`: the accessibility backends Rune builds against.
 
-`wgpu-hal` is not repeated: its vendored version is not selected in dusk's graph.
+`wgpu-hal` and `naga` are not repeated: their vendored versions are not selected in dusk's graph, and the accesskit patches are no longer part of Rune's set.
 
 There is no `vendor/` copy in this repo. A clean build fetches the Rune git dependency and the
 patched crates from that same revision; `Cargo.lock` records them. For an offline build, run
