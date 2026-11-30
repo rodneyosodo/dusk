@@ -24,7 +24,7 @@ tokens "light" {
 }
 ```
 
-A theme may set `extends`, `layout`, `tokens` and `tokens "light"` only. `action`, `hide`, `order` and `appearance` belong in `config.kdl`; putting them in a theme is reported by `dusk check` and ignored. `config.kdl` may also override `tokens` and `tokens "light"`; its values are applied after the theme.
+The default appearance is dark; `appearance "auto"` follows the desktop colour scheme and `appearance "light"` forces the light tokens. A theme may set `extends`, `layout`, `tokens` and `tokens "light"` only. `action`, `hide`, `order` and `appearance` belong in `config.kdl`; putting them in a theme is reported by `dusk check` and ignored. `config.kdl` may also override `tokens` and `tokens "light"`; its values are applied after the theme.
 
 ## Colour syntax
 

@@ -133,7 +133,7 @@ No config is needed. When there is one it lives at `~/.config/dusk/config.kdl` (
 ```kdl
 theme "dusk"              // dusk, halo, mono, themes/<id>.kdl, or a path
 layout "row"              // row, grid, list
-appearance "auto"         // auto follows the system; light or dark overrides it
+appearance "dark"         // dark by default; light, or auto to follow the system
 
 tokens {
     accent "#d38be0"

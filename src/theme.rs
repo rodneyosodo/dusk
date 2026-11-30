@@ -35,9 +35,9 @@ impl Layout {
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Appearance {
     #[default]
-    Auto,
-    Light,
     Dark,
+    Light,
+    Auto,
 }
 
 impl Appearance {

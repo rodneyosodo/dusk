@@ -33,7 +33,7 @@ impl ActionPatch {
     }
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct Config {
     pub theme: Theme,
     /// None means the theme's default layout.
@@ -44,21 +44,6 @@ pub struct Config {
     pub actions: Vec<ActionPatch>,
     pub problems: Vec<Problem>,
     pub source: Option<PathBuf>,
-}
-
-impl Default for Config {
-    fn default() -> Self {
-        Self {
-            theme: Theme::default(),
-            layout: None,
-            appearance: Appearance::Auto,
-            hide: Vec::new(),
-            order: Vec::new(),
-            actions: Vec::new(),
-            problems: Vec::new(),
-            source: None,
-        }
-    }
 }
 
 impl Config {
