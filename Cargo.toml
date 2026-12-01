@@ -21,7 +21,7 @@ tokio = { version = "1", features = ["rt", "time", "macros", "sync"] }
 futures-util = { version = "0.3", default-features = false, features = ["std"] }
 # Feature unification only: this version must match the Fontique that Rune resolves. It makes
 # the Fontconfig backend load at run time instead of requiring its development files to build.
-fontique = { version = "0.12", default-features = false, features = [
+fontique = { version = "0.13", default-features = false, features = [
   "system",
   "fontconfig-dlopen",
 ] }
