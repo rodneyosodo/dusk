@@ -7,7 +7,7 @@ license = "MIT"
 description = "A logout and power menu for Wayland compositors"
 
 [dependencies]
-rune = { git = "https://github.com/anomalyco/rune", rev = "675da8c0a7cdec93e57387a1016eb53d5ec38a00", default-features = false, features = [
+rune = { git = "https://github.com/anomalyco/rune", rev = "f22ab04cad8ea08f2fd7641c376a8e48e7aa1989", default-features = false, features = [
   "accessibility",
   "dbus",
   "embedded-fonts",
@@ -32,6 +32,5 @@ strip = true
 [patch.crates-io]
 # A dependency's `[patch]` does not apply to the app, so dusk repeats Rune's vendor set.
 # Keep these on the same revision as the `rune` dependency above.
-winit = { git = "https://github.com/anomalyco/rune", rev = "675da8c0a7cdec93e57387a1016eb53d5ec38a00" }
-sctk-adwaita = { git = "https://github.com/anomalyco/rune", rev = "675da8c0a7cdec93e57387a1016eb53d5ec38a00" }
-parley_engine = { git = "https://github.com/anomalyco/rune", rev = "675da8c0a7cdec93e57387a1016eb53d5ec38a00" }
+winit = { git = "https://github.com/anomalyco/rune", rev = "f22ab04cad8ea08f2fd7641c376a8e48e7aa1989" }
+parley_engine = { git = "https://github.com/anomalyco/rune", rev = "f22ab04cad8ea08f2fd7641c376a8e48e7aa1989" }

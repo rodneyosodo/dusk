@@ -3,7 +3,7 @@
 dusk pins upstream Rune at a commit on `dev`, not a fork:
 
 - Upstream: [anomalyco/rune](https://github.com/anomalyco/rune)
-- Commit: `f93467ec` (`dev`, 30 November 2026)
+- Commit: `f22ab04` (`dev`, 8 December 2026)
 
 The two Wayland layer-surface bugs dusk used to carry are fixed upstream:
 
@@ -16,7 +16,7 @@ The fork (`rodneyosodo/rune`) and its tags `dusk-781e2b6-focus-keymap` and
 `Cargo.toml` pins the upstream commit:
 
 ```toml
-rune = { git = "https://github.com/anomalyco/rune", rev = "f93467ec2b85322bff24caf0b2c71321538c8eca", ... }
+rune = { git = "https://github.com/anomalyco/rune", rev = "f22ab04cad8ea08f2fd7641c376a8e48e7aa1989", ... }
 ```
 
 ## Vendor patches
@@ -25,17 +25,18 @@ Rune patches several crates with its own vendored copies. A dependency's `[patch
 not apply to the app that depends on it, so dusk repeats the ones it needs:
 
 - `parley_engine`: the text stack asks for its `line-dictionaries` feature.
-- `winit` and `sctk-adwaita`: the Wayland layer host calls winit's content-corner-radius extension.
+- `winit`: the Wayland layer host calls its content-corner-radius extension.
 
-`wgpu-hal` and `naga` are not repeated: their vendored versions are not selected in dusk's graph, and the accesskit patches are no longer part of Rune's set.
+`wgpu-hal`, `naga` and the accesskit crates are not repeated: dusk's graph either does not select
+their vendored versions or compiles against the published crates.
 
 There is no `vendor/` copy in this repo. A clean build fetches the Rune git dependency and the
 patched crates from that same revision; `Cargo.lock` records them. For an offline build, run
 `cargo vendor` and point `.cargo/config.toml` at the result.
 
-Rune's text stack pulls Parley and Fontique with the `system` feature. Dusk also enables Fontique's
-`fontconfig-dlopen` feature, so builds do not need Fontconfig development files; the library is
-loaded at run time, which keeps Fontconfig a normal runtime dependency.
+Rune's text stack enables Fontique's `fontconfig-dlopen` feature, so builds do not need Fontconfig
+development files; the library is loaded at run time, which keeps Fontconfig a normal runtime
+dependency.
 
 ## Bumping Rune
 
